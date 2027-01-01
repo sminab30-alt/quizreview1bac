@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useful English – Lesson &amp; Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Optional confetti library: the page still works if it fails to load -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+/* ===== 1. VARIABLES (white background) ===== */
+:root{--ink:#1f2748;--mute:#5d6688;--line:#e4e8f5;
+  --c1:#3b6cf0;--c2:#e8730f;--c3:#17a673;--c4:#e8467a;--c5:#8453f2;--c6:#0f9ac0;
+  --good:#17a673;--bad:#e04848;--okbg:#e6f8f0;--badbg:#fdeaea;--shadow:0 8px 24px rgba(40,60,140,.12)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.15}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:12px 14px 80px}
+
+/* ===== 2. ANIMATED BACKGROUND OBJECTS ===== */
+.fl span{position:fixed;bottom:-60px;z-index:0;pointer-events:none;opacity:.4;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-125vh) rotate(360deg)}}
+.marquee{overflow:hidden;margin-top:6px;white-space:nowrap}
+.marquee div{display:inline-block;font-size:2rem;animation:slide 30s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.bob{display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.clap{display:inline-block;transform-origin:left bottom;animation:clap 1.8s infinite}
+@keyframes clap{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-28deg)}75%{transform:rotate(0)}85%{transform:rotate(-16deg)}}
+.swing{display:inline-block;transform-origin:top center;animation:swing 2.2s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(16deg)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+
+/* ===== 3. HEADER ===== */
+header{text-align:center;padding:10px 0 0}
+header .ic{font-size:clamp(2.2rem,8vw,3.6rem)}
+h1{display:inline-block;font-size:clamp(1.9rem,7.5vw,3.6rem);background:linear-gradient(90deg,var(--c4),var(--c2),var(--c3),var(--c1),var(--c5),var(--c4));background-size:300%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+header p{margin:2px 0 0;color:var(--mute)}
+.stripe{height:8px;border-radius:99px;margin-top:8px;background:linear-gradient(90deg,var(--c4),var(--c2),var(--c3),var(--c1),var(--c5),var(--c4));background-size:300%;animation:shine 5s linear infinite}
+
+/* ===== 4. CARDS / INPUTS ===== */
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;margin-top:18px}
+.card>h2{margin-bottom:6px}
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fields label{display:grid;gap:3px;color:var(--mute);font-weight:800}
+.t,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-bottom:3px solid var(--c,var(--c1));border-radius:12px;padding:4px 10px;max-width:100%;transition:.15s}
+.t{width:100%}.t.in{width:auto;min-width:8em}
+.t:focus,select:focus{outline:3px solid color-mix(in srgb,var(--c,var(--c1)) 40%,transparent)}
+.ok{border-color:var(--good)!important;background:var(--okbg)!important}.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+
+/* ===== 5. STICKY BAR (progress runner + jump links) ===== */
+.bar{position:sticky;top:8px;z-index:30;background:#fff;border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:8px 16px 8px;margin-top:16px}
+.row1{display:flex;align-items:center;gap:12px}
+.trk{position:relative;flex:1;height:12px;margin:12px 14px 4px 6px}
+.trk i{position:absolute;inset:0;border-radius:99px;background:var(--line)}
+#fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c3),var(--c1),var(--c5));transition:width .4s}
+#run{position:absolute;top:-17px;left:0;font-size:1.4rem;transform:translateX(-50%);transition:left .4s}
+#flag{position:absolute;right:-16px;top:-18px;font-size:1.3rem}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.jump a{text-decoration:none;color:var(--ink);font-size:.85rem;font-weight:800;border:2px solid var(--c);border-radius:999px;padding:0 10px;transition:.15s}
+.jump a:hover{background:var(--c);color:#fff;transform:translateY(-2px)}
+
+/* ===== 6. SUMMARY / MIND MAP ===== */
+.core{display:block;width:max-content;max-width:100%;margin:4px auto 0;background:var(--ink);color:#fff;font:600 1.25rem Fredoka;padding:10px 24px;border-radius:999px;position:relative;animation:pulse 2.5s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.core::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:18px;background:var(--ink);transform:translateX(-50%)}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 12px;margin-top:20px}
+.br{display:block;text-decoration:none;color:var(--ink);border:3px solid var(--c);border-radius:18px;padding:9px 12px;position:relative;background:color-mix(in srgb,var(--c) 9%,#fff);transition:.2s}
+.br::before{content:"";position:absolute;left:50%;bottom:100%;width:4px;height:18px;background:var(--c);transform:translateX(-50%)}
+.br:hover{transform:translateY(-4px) rotate(-.8deg);box-shadow:var(--shadow)}.br b{font:600 1.05rem Fredoka;color:var(--c)}
+.leaves{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.leaves span{background:#fff;border:2px solid var(--c);border-radius:999px;padding:0 9px;font-size:.85rem;font-weight:800}
+.sums{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:16px}
+.sc{border:3px solid var(--c);border-radius:18px;background:color-mix(in srgb,var(--c) 7%,#fff);padding:4px 14px 12px;scroll-margin-top:120px;transition:.2s}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sc summary{cursor:pointer;font:600 1.2rem Fredoka;color:var(--c);padding:6px 0}
+.srow b.l{display:block;margin-top:8px;color:var(--c)}.srow ul{margin:2px 0 0;padding-left:1.2em}
+.srow .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.srow .chips span{background:#fff;border:2px solid var(--c);border-radius:10px;padding:0 10px;font-weight:800}
+.r{color:var(--bad)}.g{color:var(--good)}
+.banner{margin-top:30px;text-align:center;font-size:clamp(1.5rem,5vw,2.2rem);color:var(--c5)}
+
+/* ===== 7. PRACTICE SECTIONS ===== */
+.sec{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-top:20px;scroll-margin-top:120px;--t:color-mix(in srgb,var(--c) 10%,#fff)}
+.sec>h2{background:var(--c);color:#fff;padding:12px 18px;font-size:1.4rem;display:flex;gap:10px;align-items:center}
+.sec>h2 .bob{font-size:1.8rem}.sec>h2 small{margin-left:auto;font:800 .85rem Nunito}
+.body{padding:4px 18px 18px}.part h3{color:var(--c);margin:16px 0 4px;font-size:1.15rem}.inst{margin:0 0 6px;color:var(--mute)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.bank span{background:#fff;border:2px dashed var(--c);border-radius:10px;padding:0 10px;font-weight:800}
+.items{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.items.one{grid-template-columns:1fr}
+.q{background:var(--t);border-radius:14px;padding:8px 12px}.q.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fix{display:block;color:var(--bad);font-weight:800;font-size:.9rem}small.fix:empty{display:none}
+.ex{background:#fff;border-left:5px solid var(--c);border-radius:10px;padding:4px 12px;margin:4px 0 8px}
+.info{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--t);border-radius:14px;padding:8px 14px;margin:6px 0}.info b{color:var(--c)}
+.opts{display:inline-block;border-radius:12px}.opts.ok{outline:2px solid var(--good)}.opts.bad{outline:2px solid var(--bad)}
+.opt{position:relative}.opt input{position:absolute;opacity:0}
+.opt span{display:inline-block;margin:2px;padding:0 12px;border:2px solid var(--c);border-radius:999px;background:#fff;cursor:pointer;transition:.15s}
+.opt span:hover{background:var(--t);transform:translateY(-1px)}.opt input:checked+span{background:var(--c);color:#fff;transform:scale(1.06)}
+.opt input:focus-visible+span{outline:3px solid var(--ink)}
+.dlg{display:grid;gap:8px}.bub{max-width:min(96%,600px);padding:8px 14px;border-radius:18px;background:var(--t);border:2px solid var(--c)}.bub.r2{justify-self:end;background:#fff}
+
+/* classification CHART */
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;min-height:54px;border:2px dashed var(--c);border-radius:16px;background:var(--t)}
+.pool:empty::before{content:"✔ All words placed";color:var(--mute)}
+.scroll{overflow-x:auto;margin-top:6px}
+table.chart{width:100%;min-width:calc(var(--n)*140px);border-collapse:separate;border-spacing:6px;table-layout:fixed}
+.chart th{background:var(--c);color:#fff;border-radius:12px;padding:8px 6px;font:600 1.05rem Fredoka;cursor:pointer;transition:.15s}
+.chart th:hover{transform:translateY(-2px)}
+.chart td{height:130px;vertical-align:top;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px;transition:.15s}
+.chart td:hover{background:var(--t);border-color:var(--c)}
+.cw{margin:3px;border:2px solid var(--c);background:#fff;border-radius:10px;padding:0 10px;font:800 .95rem Nunito;color:var(--ink);cursor:grab;transition:.15s;text-align:left}
+.cw:hover{transform:translateY(-2px)}.cw.sel{background:var(--c);color:#fff;transform:scale(1.1);animation:wig .5s infinite}
+@keyframes wig{50%{transform:scale(1.1) rotate(-3deg)}}
+.cw .fix{font-size:.75rem}
+
+/* ===== 8. ACTIONS / RESULT / TOAST ===== */
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{font:700 1.05rem Fredoka;border:0;border-radius:999px;padding:12px 26px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--c3),var(--c1));box-shadow:0 6px 16px rgba(60,80,200,.28);transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.save{background:linear-gradient(135deg,var(--c2),var(--c4))}.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+#result{text-align:center;animation:pop .5s}@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ring{width:150px;height:150px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 1.9rem Fredoka}
+#rmsg{font:600 1.5rem Fredoka}.brk{display:grid;gap:8px;text-align:left;max-width:460px;margin:12px auto}
+.brk div{display:grid;grid-template-columns:1fr auto;gap:2px 8px}.brk i{grid-column:1/-1;display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.brk i b{display:block;height:100%;background:var(--c)}
+#toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;display:grid;gap:8px;width:min(92vw,440px)}
+.toast{padding:12px 18px;border-radius:16px;color:#fff;font-weight:800;box-shadow:var(--shadow);animation:slide2 .3s;background:var(--c1)}
+.toast.ok{background:var(--good)}.toast.err{background:var(--bad)}.toast.warn{background:var(--c2)}
+@keyframes slide2{from{transform:translateY(20px);opacity:0}}
+table.vt{width:100%;min-width:440px;border-collapse:separate;border-spacing:6px}
+.vt th{background:var(--c);color:#fff;border-radius:10px;padding:6px 8px;font:600 1rem Fredoka}
+.vt td{background:var(--t);border-radius:10px;padding:4px 8px}.vt td.b{font-weight:800}
+.opts.long .opt{display:block}
+/* ===== extra: tables, speak-words, groups ===== */
+.grp{margin-top:26px}
+.grp>h2{display:flex;gap:10px;align-items:center;font-size:1.6rem;color:var(--c);margin-bottom:4px}
+.grp>h2 .bob{font-size:2rem}
+.sc.wide{grid-column:1/-1}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.wd{border:2px solid var(--c);background:#fff;color:var(--ink);border-radius:12px;padding:2px 14px;font:800 1rem Nunito;cursor:pointer;transition:.15s}
+.wd:hover{background:var(--c);color:#fff;transform:translateY(-3px) rotate(-2deg)}.wd:active{transform:scale(.95)}
+.wd::after{content:" 🔊";font-size:.8em;opacity:.55}
+.sc h3{font:600 1.05rem Fredoka;color:var(--c);margin:10px 0 0}
+.tw{overflow-x:auto;margin-top:8px}
+table.tb{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;background:#fff}
+.tb th{background:var(--c);color:#fff;padding:9px 12px;text-align:left;font:600 1rem Fredoka}
+.tb td{padding:9px 12px;border:1px solid color-mix(in srgb,var(--c) 30%,#fff);vertical-align:top}
+.tb .key{color:var(--c);font-weight:800}.tb ul{margin:0;padding-left:1.1em}
+.tb tr:hover td{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.note{color:var(--mute);text-align:center;margin:6px 0 0}
+@media print{.grp{break-inside:avoid}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.fl,.bar,.actions,.marquee,#toasts{display:none}.rv{opacity:1;transform:none}.sec{break-after:page;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="fl" id="fl" aria-hidden="true"></div>
+<div id="toasts" aria-live="polite"></div>
+<main>
+  <!-- HEADER -->
+  <header>
+    <span class="ic clap">🌍</span> <h1>USEFUL ENGLISH</h1> <span class="ic swing">🩺</span>
+    <p>Part 1: Lesson summary • Part 2: Practice</p>
+    <div class="stripe"></div>
+  </header>
+  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+  <!-- STUDENT INFO -->
+  <section class="card rv" id="student"><h2>🧑‍🎓 Student information</h2><div class="fields">
+    <label>Full Name<input class="t" id="name" autocomplete="name" placeholder="Write your full name"></label></div></section>
+
+  <!-- PROGRESS + JUMP LINKS -->
+  <div class="bar"><div class="row1"><div class="trk"><i></i><u id="fill"></u><span id="run">🏃</span><span id="flag">🏁</span></div><b id="cnt">0 / 0</b></div>
+    <nav class="jump" id="jump"></nav></div>
+
+  <h2 class="banner rv" id="p1">📚 Part 1: Lesson summary</h2>
+  <!-- VOCABULARY -->
+  <section class="grp rv" style="--c:var(--c3)"><h2><span class="bob">📚</span> Vocabulary</h2>
+    <p class="note">👆 Tap a word to hear it</p>
+    <div class="sums">
+      <details class="sc" id="e1" open style="--c:var(--c3)"><summary>🌍 Environment words</summary>
+        <div class="words"><button class="wd">Law</button><button class="wd">Prosperity</button><button class="wd">Recycling</button></div>
+        <div class="words"><button class="wd">Waste</button><button class="wd">Trash</button><button class="wd">Disposal</button><button class="wd">Garbage</button><button class="wd">Degradation</button><button class="wd">Toxic waste</button></div></details>
+      <details class="sc" id="e2" open style="--c:var(--c4)"><summary>🩺 Health words</summary>
+        <h3>Problems</h3><div class="words"><button class="wd">Headache</button><button class="wd">Blurry eyesight</button><button class="wd">Heart disorder</button><button class="wd">A skin rash</button><button class="wd">Toothache</button></div>
+        <h3>People and states</h3><div class="words"><button class="wd">Dentist</button><button class="wd">Sick</button><button class="wd">Healthy</button><button class="wd">Unhealthy</button></div></details>
+    </div></section>
+
+  <!-- GRAMMAR -->
+  <section class="grp rv" style="--c:var(--c1)"><h2><span class="bob">⏰</span> Grammar: Present perfect and past simple</h2>
+    <div class="sums">
+      <details class="sc wide" id="g1" open style="--c:var(--c1)"><summary>⏰ Present perfect</summary><div class="tw"><table class="tb">
+        <tr><th>Present perfect</th><th>Keywords</th><th>Use</th><th>Example</th></tr>
+        <tr><td rowspan="3">have/has + past participle</td><td class="key">ever / never</td><td>Life experience (no time mentioned)</td><td>Have you ever visited Spain?</td></tr>
+        <tr><td class="key">just / already / yet</td><td>Recently completed actions</td><td>She has just arrived.<br>I haven’t finished yet.</td></tr>
+        <tr><td class="key">for / since</td><td>Actions that continue up to now</td><td>They have lived here for 10 years.</td></tr></table></div></details>
+      <details class="sc wide" id="g2" open style="--c:var(--c6)"><summary>📅 Past simple</summary><div class="tw"><table class="tb">
+        <tr><th>Past simple</th><th>Time words</th><th>Use</th><th>Example</th></tr>
+        <tr><td>verb + -ed (or irregular)</td><td><ul><li>yesterday</li><li>last week</li><li>in 2020</li><li>ago</li></ul></td><td>Finished action with a specific time</td><td>I visited Paris in 2020.</td></tr></table></div></details>
+    </div></section>
+
+  <!-- FUNCTIONS -->
+  <section class="grp rv" style="--c:var(--c5)"><h2><span class="bob">💬</span> Expressions</h2>
+    <div class="sums">
+      <details class="sc wide" id="f1" open style="--c:var(--c5)"><summary>💡 Making suggestions, accepting and declining</summary><div class="tw"><table class="tb">
+        <tr><th>Making a suggestion</th><th>Accepting</th><th>Declining / refusing</th></tr>
+        <tr><td>We could go to…</td><td>That’s a great idea.</td><td>I don’t have money.</td></tr>
+        <tr><td>Why don’t we go to…?</td><td>…</td><td>That will cost us a lot of money.</td></tr>
+        <tr><td>How about going to…?</td><td>Let’s go to…</td><td>No, I don’t like to go.</td></tr></table></div></details>
+      <details class="sc wide" id="f2" open style="--c:var(--c2)"><summary>🤝 Asking for and giving advice</summary><div class="tw"><table class="tb">
+        <tr><th>Asking for advice</th><th>Giving advice</th></tr>
+        <tr><td>What should I do?</td><td>You should…</td></tr>
+        <tr><td>What do you advise me to do?</td><td>You shouldn’t…</td></tr>
+        <tr><td>Should I…?</td><td>You’d better…</td></tr>
+        <tr><td>What do you think I should do?</td><td>I advise you to…</td></tr></table></div></details>
+    </div></section>
+
+  <h2 class="banner rv" id="p2">✏️ Part 2: Practice 🚀</h2>
+  <div id="pages"></div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="btn save" id="save">☁️ SUBMIT / أرسل</button>
+    <button class="btn" id="check" hidden>✅تحقّق من إجاباتك.</button>
+  </div>
+  <section class="card" id="result" hidden>
+    <div class="ring" id="ring"><b id="rscore"></b></div>
+    <div id="rmsg"></div><p id="rsub" style="color:var(--mute);margin:4px 0"></p><div class="brk" id="brk"></div>
+  </section>
+</main>
+
+<script>
+/* =====================================================================
+   CONFIGURATION – paste your Google Apps Script Web App URL here
+   (the Apps Script code is at the very bottom of this file)
+   ===================================================================== */
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwb6-gp_0OLpTpkw1vIeqU4VSP-hZrAuZ8XkEwZ7IqvDAzT8Q2ETcrQcZ5y4LEW6ZQVuQ/exec';
+const STORE='useful-english-full-v1';
+
+/* ===== DATA: practice (fill | match | choice | dialog | table) ===== */
+/* fill: {} = blank; answer = list of accepted answers (several blanks in one sentence: one list per blank) */
+const SECS=[
+ {id:'S1',e:'🌍',j:'Vocabulary',c:'--c3',t:'Practice 1. Vocabulary',parts:[
+  {id:'VE',t:'Environment: complete the sentences with the appropriate words.',type:'fill',bank:['waste','trash','recycling','garbage','degradation'],items:[
+   ['1. We should practise {} to protect the environment.',['recycling']],
+   ['2. People must not throw {} into rivers.',['garbage','trash','waste']],
+   ['3. Environmental {} is a serious problem.',['degradation']],
+   ['4. We should reduce the amount of {} we produce.',['waste','garbage','trash']],
+   ['5. Plastic bags and bottles are common types of {}.',['trash','garbage','waste']]]},
+  {id:'VH',t:'Health: complete the sentences.',type:'fill',bank:['headache','dentist','healthy','sick','toothache','blurry eyesight'],items:[
+   ['1. I have a {}. My head hurts.',['headache']],['2. You should visit a {} when your teeth hurt.',['dentist']],
+   ['3. Eating vegetables and doing exercise help us stay {}.',['healthy']],['4. My brother is {}. He cannot go to school today.',['sick']],
+   ['5. I cannot see clearly. I have {}.',['blurry eyesight']],['6. I have a {} because one of my teeth hurts.',['toothache']]]}]},
+ {id:'S2',e:'⏰',j:'Present perfect',c:'--c1',t:'Practice 2. Grammar: Present perfect',parts:[
+  {id:'P1',t:'Activity 1: Complete the sentences with have or has.',type:'fill',items:[
+   ['1. She {} visited Spain.',['has']],['2. They {} never eaten sushi.',['have']],['3. {} you ever travelled abroad?',['Have']],
+   ['4. He {} just finished his homework.',['has']],['5. We {} lived here for five years.',['have']]]},
+  {id:'P2',t:'Activity 2: Put the verbs in brackets into the present perfect.',type:'fill',items:[
+   ['1. I {} (never / visit) London.',['have never visited','’ve never visited']],['2. She {} (just / arrive) at school.',['has just arrived','’s just arrived']],
+   ['3. They {} (live) here since 2020.',['have lived','’ve lived']],['4. {} you ever {} (see) a famous person?',[['Have'],['seen']]],
+   ['5. He {} not {} (finish) his project yet.',[['has'],['finished']]],['6. We {} (know) each other for ten years.',['have known','’ve known']]]},
+  {id:'P3',t:'Activity 3: Present perfect or past simple? Put the verbs in brackets into the correct tense.',type:'fill',items:[
+   ['1. I {} (visit) Spain twice.',['have visited','’ve visited']],['2. She {} (travel) to France last year.',['travelled','traveled']],
+   ['3. They {} (just / finish) their project.',['have just finished','’ve just finished']],['4. We {} (watch) a documentary yesterday.',['watched']],
+   ['5. {} you ever {} (eat) Japanese food?',[['Have'],['eaten']]],['6. He {} (buy) a new phone two days ago.',['bought']],
+   ['7. My parents {} (live) here for twenty years.',['have lived','’ve lived']],['8. I {} (not / see) Ahmed since Monday.',['haven’t seen','have not seen']]]},
+  {id:'P4',t:'Activity 4: Complete the table.',inst:'Write the missing forms of the verbs.',type:'table',items:[
+   ['Go',['went'],['gone']],['See',['saw'],['seen']],['Eat',['ate'],['eaten']],['Visit',['visited'],['visited']],
+   ['Write',['wrote'],['written']],['Buy',['bought'],['bought']],['Finish',['finished'],['finished']],['Take',['took'],['taken']]]}]},
+ {id:'S3',e:'💡',j:'Suggestions',c:'--c5',t:'Practice 3. Making suggestions',parts:[
+  {id:'M1',t:'Activity 1: Match the expressions with their functions.',type:'match',
+   opts:[['making','Making a suggestion'],['accepting','Accepting a suggestion'],['declining','Declining a suggestion']],items:[
+   ['Why don’t we go to the park?','making'],['That’s a great idea!','accepting'],['I don’t have enough money.','declining'],['How about going shopping?','making'],['Let’s go to the cinema.','making']]},
+  {id:'M2',t:'Activity 2: Complete the dialogues.',inst:'Use the expressions in the box.',type:'dialog',
+   bank:['That’s a great idea!','Why don’t we','I don’t have money','How about going','Let’s go'],lines:[
+   ['A','1. I’m bored. {} to the cinema?',['Why don’t we','Let’s go']],['B','{}! I love watching films.','That’s a great idea!'],
+   ['A','2. {} visiting our sick friend?',['How about going']],['B','Sorry, I can’t. I’m busy.'],
+   ['A','3. {} shopping this afternoon?',['How about going']],['B','Sorry, {}.','I don’t have money'],
+   ['A','4. {} to the park?',['Let’s go','Why don’t we']],['B','Good idea!']]}]},
+ {id:'S4',e:'🤝',j:'Advice',c:'--c2',t:'Practice 4. Asking for and giving advice',parts:[
+  {id:'D1',t:'Activity 1: Match the problems with the appropriate advice.',type:'match',
+   legend:['a. You should exercise regularly.','b. You should visit the dentist.','c. You should get some rest.','d. You’d better study harder.','e. You should eat healthy food.'],
+   opts:['a','b','c','d','e'].map(x=>[x,x]),items:[
+   ['I have a terrible headache.','c'],['I’m always tired.','a'],['I have a toothache.','b'],['I’m unhealthy.','e'],['I failed my English test.','d']]},
+  {id:'D2',t:'Activity 2: Complete the dialogues.',inst:'Use the expressions below.',type:'dialog',
+   bank:['What should I do?','You should','You shouldn’t','What do you advise me to do?','You’d better'],lines:[
+   ['A','1. I have a terrible headache. {}','What should I do?'],['B','{} take some rest.',['You should','You’d better']],
+   ['A','2. I want to improve my English. {}',['What do you advise me to do?','What should I do?']],['B','You should read English books.'],
+   ['A','3. I always eat junk food.'],['B','{} eat too much junk food.','You shouldn’t'],
+   ['A','4. I have an important exam tomorrow.'],['B','{} revise your lessons.',['You’d better','You should']]]},
+  {id:'D3',t:'Activity 3: Choose the appropriate response.',type:'choice',items:[
+   ['1. A: I have a toothache. What should I do?<br>B: {}',['You should visit a dentist.','Let’s go shopping.','I don’t have money.'],'You should visit a dentist.'],
+   ['2. A: I’m always late for school.<br>B: {}',['That’s a great idea!','You’d better wake up earlier.','Why don’t we go out?'],'You’d better wake up earlier.'],
+   ['3. A: What do you advise me to do to stay healthy?<br>B: {}',['You should eat healthy food and exercise.','I don’t like that idea.','Let’s watch TV.'],'You should eat healthy food and exercise.']]}]}
+];
+const END=[[90,'Outstanding! You’re a superstar! 🏆🌟'],[70,'Great job! Well done! 🎉'],[50,'Good effort! Keep practising! 💪'],[0,'Don’t give up! Review the lesson and retry 📚']];
+const pick=n=>[...END].reverse().find(([m])=>n>=m)[1];
+
+/* ===== HELPERS ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REG=[],ST={},SEL={},PM={};          // ST = chart placements, SEL = selected word, PM = chart parts
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/\b(have|has|do|does|is|are|did) not\b/g,"$1n't").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+function okText(v,a){v=norm(v);if(!v)return false;return Array.isArray(a)?a.some(x=>norm(x)===v):a.any.some(s=>s.every(k=>v.includes(k)))}
+function get(id){if(ST[id]!==undefined)return ST[id];const e=$(`[data-id="${id}"]`);if(!e)return'';
+  if(/^(INPUT|SELECT)$/.test(e.tagName))return e.value.trim();const c=$('input:checked',e);return c?c.value:''}
+function put(id,v){const e=$(`[data-id="${id}"]`);if(!e||v==null)return;
+  if(/^(INPUT|SELECT)$/.test(e.tagName))e.value=v;else $$('input',e).forEach(i=>i.checked=i.value===v)}
+const mk=(sec,p,i,kind,ans,show,label,cats)=>{const id=p.id+'_'+i;
+  REG.push({id,sec,kind,ans,show,cats,key:`${p.id}.${String(typeof i==='number'?i+1:i).replace('_','.')} ${String(label).replace(/\{\}/g,'__').replace(/<[^>]+>/g,'').slice(0,30)}`});return id};
+const fx=id=>`<small class="fix" data-fix="${id}"></small>`;
+const sel=(id,o)=>`<select data-id="${id}"><option value="">— choose —</option>${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+const inp=(id,cls='in')=>`<input class="t ${cls}" data-id="${id}" autocomplete="off" spellcheck="false">${fx(id)}`;
+const shw=a=>Array.isArray(a)?a[0]:a.show;
+function toast(m,t=''){const d=document.createElement('div');d.className='toast '+t;d.textContent=m;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3500)}
+function party(big){if(typeof confetti!=='function')return;confetti({particleCount:big?200:80,spread:80,origin:{y:.6},disableForReducedMotion:true});
+  if(big)setTimeout(()=>{confetti({particleCount:90,angle:60,spread:70,origin:{x:0}});confetti({particleCount:90,angle:120,spread:70,origin:{x:1}})},250)}
+
+/* ===== RENDER ===== */
+const R={
+ fill:(s,p)=>p.items.map(([t,a],i)=>{const n=(t.match(/\{\}/g)||[]).length;let k=0;
+   return `<div class="q">${t.replace(/\{\}/g,()=>{const x=n>1?a[k]:a,id=mk(s.id,p,n>1?(i+1)+'_'+(k+1):i,'text',x,x[0],t);k++;return inp(id)})}</div>`}).join(''),
+ match:(s,p)=>p.items.map(([x,a],i)=>{const lab=(p.opts.find(o=>o[0]===a)||[a,a])[1],id=mk(s.id,p,i,'exact',a,lab,x);
+   return `<div class="q row"><span>${i+1}. ${x}</span>${sel(id,p.opts)}${fx(id)}</div>`}).join(''),
+ choice:(s,p)=>p.items.map(([t,o,ok],i)=>{const id=mk(s.id,p,i,'exact',ok,ok,t);
+   const g=`<span class="opts long" data-id="${id}">${o.map(x=>`<label class="opt"><input type="radio" name="${id}" value="${x}"><span>${x}</span></label>`).join('')}</span>${fx(id)}`;
+   return `<div class="q">${t.replace('{}',()=>g)}</div>`}).join(''),
+ dialog:(s,p)=>`<div class="dlg">${p.lines.map(([w,t,a],i)=>{
+   const h=a?t.replace('{}',()=>{const id=mk(s.id,p,i,Array.isArray(a)?'text':'exact',a,Array.isArray(a)?a[0]:a,t);return sel(id,p.bank.map(b=>[b,b]))+fx(id)}):t;
+   return `<div class="bub ${w==='B'?'r2':''}"><b>${w}:</b> ${h}</div>`}).join('')}</div>`,
+ table:(s,p)=>`<div class="scroll"><table class="vt"><tr><th>Base form</th><th>Past simple (V2)</th><th>Past participle (V3)</th></tr>${p.items.map(([b,v2,v3],i)=>
+   `<tr><td class="b">${b}</td><td>${inp(mk(s.id,p,(i+1)+'_V2','text',v2,v2[0],b),'')}</td><td>${inp(mk(s.id,p,(i+1)+'_V3','text',v3,v3[0],b),'')}</td></tr>`).join('')}</table></div>`
+};
+function render(){
+  $('#pages').innerHTML=SECS.map(s=>`<section class="sec rv" id="${s.id}" style="--c:var(${s.c})"><h2><span class="bob">${s.e}</span>${s.t}<small id="pts-${s.id}"></small></h2><div class="body">
+    ${s.parts.map(p=>`<div class="part"><h3>${p.t}</h3>${p.inst?`<p class="inst">${p.inst}</p>`:''}
+      ${p.legend?`<div class="bank">${p.legend.map(b=>`<span>${b}</span>`).join('')}</div>`:''}
+      ${p.bank?`<div class="bank">${p.bank.map(b=>`<span>${b}</span>`).join('')}</div>`:''}
+      <div class="items ${['dialog','table'].includes(p.type)?'one':''}">${R[p.type](s,p)}</div></div>`).join('')}</div></section>`).join('');
+  SECS.forEach(s=>$('#pts-'+s.id).textContent=REG.filter(r=>r.sec===s.id).length+' points');
+  $('#jump').innerHTML='<a href="#p1" style="--c:var(--ink)">📚 Summary</a><a href="#p2" style="--c:var(--c5)">✏️ Practice</a>'+SECS.map(s=>`<a href="#${s.id}" style="--c:var(${s.c})">${s.e} ${s.j}</a>`).join('');
+}
+
+/* ===== PROGRESS, CHECK, SAVE ===== */
+function update(){const n=REG.filter(r=>get(r.id)!=='').length,pct=n/REG.length*100;
+  $('#fill').style.width=pct+'%';$('#run').style.left=pct+'%';$('#cnt').textContent=n+' / '+REG.length}
+function grade(show){const per={};
+  REG.forEach(r=>{const v=get(r.id),ok=r.kind==='exact'?v===r.ans:okText(v,r.ans);(per[r.sec]=per[r.sec]||{s:0,t:0}).t++;if(ok)per[r.sec].s++;
+    if(show){const e=$(`[data-id="${r.id}"]`);e.classList.remove('ok','bad');e.classList.add(ok?'ok':'bad');$(`[data-fix="${r.id}"]`).textContent=ok?'':'✔ '+r.show}});
+  let s=0,t=0;SECS.forEach(x=>{s+=per[x.id].s;t+=per[x.id].t});return{per,s,t,pct:Math.round(s/t*100)}}
+function check(){
+  const g=grade(true);$('#result').hidden=false;$('#ring').style.setProperty('--p',g.pct);$('#rscore').textContent=g.s+'/'+g.t;$('#rmsg').textContent=pick(g.pct);
+  const nm=$('#name').value.trim();$('#rsub').textContent=`${nm?nm+' – ':''}${g.pct}% · Wrong answers show the correct one in red.`;
+  $('#brk').innerHTML=SECS.map(x=>`<div style="--c:var(${x.c})"><span>${x.e} ${x.t}</span><b>${g.per[x.id].s} / ${g.per[x.id].t}</b><i><b style="width:${g.per[x.id].s/g.per[x.id].t*100}%"></b></i></div>`).join('');
+  party(g.pct>=70);toast(`🎉 Score: ${g.s} / ${g.t}`,'ok');$('#result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function save(){
+  const name=$('#name').value.trim();
+  if(!name){toast('✏️ Please write your full name first.','warn');$('#student').scrollIntoView({behavior:'smooth'});$('#name').focus();return}
+  const g=grade(false),answers={};
+  REG.forEach(r=>{const v=get(r.id);answers[r.key]=r.cats?(r.cats[v]||''):v});
+  const payload={timestamp:new Date().toISOString(),name,klass:'',date:new Date().toISOString().slice(0,10),school:'',score:g.s,total:g.t,percent:g.pct,answers};
+  if(SCRIPT_URL.includes('PASTE_YOUR')){toast('⚠️ Teacher: paste your Apps Script URL in the code. Answers copied instead.','warn');
+    try{await navigator.clipboard.writeText(JSON.stringify(payload,null,2))}catch(e){}return}
+  const b=$('#save');b.disabled=true;b.textContent='⏳ Saving…';
+  try{ // text/plain + no-cors avoids the preflight request that Apps Script cannot answer
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    toast('📨 Submission request sent. Please verify the row in Google Sheets.','warn');party(false);$('#check').hidden=false;toast('👇 You can now check your answers!','ok')
+  }catch(e){toast('❌ Could not save. Check the internet and the Apps Script URL.','err')}
+  finally{b.disabled=false;b.textContent='☁️ SUBMIT / أرسل'}
+}
+let timer;function persist(){clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(STORE,JSON.stringify({
+  s:{name:$('#name').value},v:Object.fromEntries(REG.map(r=>[r.id,get(r.id)])),st:ST}))}catch(e){}},300)}
+function restore(){try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(!d)return;Object.assign(ST,d.st||{});
+  if(d.s&&d.s.name)$('#name').value=d.s.name;REG.forEach(r=>{if(ST[r.id]===undefined)put(r.id,d.v[r.id])});Object.values(PM).forEach(drawCL)}catch(e){}}
+function retry(){if(!confirm('Erase all answers and start over?'))return;
+  Object.keys(ST).forEach(k=>delete ST[k]);$$('input,select').forEach(e=>{if(e.type==='radio')e.checked=false;else if(!['name','klass','date','school'].includes(e.id))e.value=''});
+  $$('.ok,.bad').forEach(e=>e.classList.remove('ok','bad'));$$('.fix').forEach(e=>e.textContent='');Object.values(PM).forEach(drawCL);
+  $('#result').hidden=true;try{localStorage.removeItem(STORE)}catch(e){}update();toast('🔄 Fresh start!');scrollTo({top:0,behavior:'smooth'})}
+function edited(e){const t=e.target.closest&&e.target.closest('[data-id]');
+  if(t){t.classList.remove('ok','bad');const f=$(`[data-fix="${t.dataset.id}"]`);if(f)f.textContent=''}persist();update()}
+
+/* ===== INIT + ANIMATIONS ===== */
+/* tap a word to hear it */
+$$('.wd').forEach(b=>b.onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.textContent);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)});
+const EM=['🌍','♻️','🌱','🩺','🦷','💡','🤝','⭐','✨','📘'];
+$('#fl').innerHTML=Array.from({length:22},()=>`<span style="left:${Math.random()*100}%;font-size:${18+Math.random()*26}px;animation-duration:${16+Math.random()*20}s;animation-delay:-${Math.random()*30}s">${EM[Math.floor(Math.random()*EM.length)]}</span>`).join('');
+$('#mq').innerHTML=(EM.join('  ')+'  ').repeat(6);
+render();restore();update();
+document.addEventListener('input',edited);document.addEventListener('change',edited);
+$('#save').onclick=save;$('#check').onclick=check;
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});$$('.rv').forEach(e=>io.observe(e))}
+else $$('.rv').forEach(e=>e.classList.add('in'));
+
+/* =====================================================================
+   GOOGLE SHEETS + GITHUB – SETUP
+   GitHub: put this file in a repository as index.html, then Settings > Pages >
+           Deploy from branch (main, root). Share the https://USERNAME.github.io/REPO/ link.
+   Sheets: 1. Create a Google Sheet, then Extensions > Apps Script.
+           2. Delete the default code, paste the code below, Save.
+           3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+           4. Authorise, copy the Web app URL (ends with /exec) and paste it in SCRIPT_URL above.
+           5. After any code change: Deploy > Manage deployments > Edit > New version.
+   Every student creates one new row in a tab called "Answers".
+
+   function doPost(e) {
+     var lock = LockService.getScriptLock();
+     lock.waitLock(20000);                      // avoids clashes when many students save together
+     try {
+       var d = JSON.parse(e.postData.contents);
+       var sh = SpreadsheetApp.getActiveSpreadsheet();
+       sh = sh.getSheetByName('Answers') || sh.insertSheet('Answers');
+       var fixed = ['Timestamp','Full Name','Class / Grade','Date','School','Score','Total','Percent'];
+       var header = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : fixed.slice();
+       var answers = d.answers || {};
+       Object.keys(answers).forEach(function (k) { if (header.indexOf(k) < 0) header.push(k); });
+       sh.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight('bold');
+       var base = { 'Timestamp': new Date(), 'Full Name': d.name, 'Class / Grade': d.klass, 'Date': d.date,
+                    'School': d.school, 'Score': d.score, 'Total': d.total, 'Percent': d.percent };
+       sh.appendRow(header.map(function (h) { return h in base ? base[h] : (answers[h] || ''); }));
+       return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+     } catch (err) {
+       return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
+     } finally {
+       lock.releaseLock();
+     }
+   }
+   function doGet() { return ContentService.createTextOutput('Worksheet receiver is running ✅'); }
+   ===================================================================== */
+</script>
+</body>
+</html>
